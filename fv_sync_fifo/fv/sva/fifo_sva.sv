@@ -26,12 +26,11 @@ default clocking cb @(posedge i_wr_clk); endclocking
 default disable iff (!i_rstn);
 
 // count can never exceed the DEPTH 
-sf_cnt_01: assert property (count <= DEPTH);
+a_sf_cnt_01: assert property (count <= DEPTH);
 
 // count on simultaneous read/write
-sf_cnt_02: assert property (
-	@(posedge i_wr_clk) disable iff (!i_rstn)
-		(i_wr_en && i_rd_en && !o_full && !o_empty) |=> $stable(count)
+a_sf_cnt_02: assert property (
+	(i_wr_en && i_rd_en && !o_full && !o_empty) |=> $stable(count)
 );
 
 // count == DEPTH i.e. fifo o_full
@@ -41,23 +40,20 @@ a_sf_flg_01: assert property (o_full  == (count == DEPTH));
 a_sf_flg_02: assert property (o_empty == (count == 0));
 
 // full and empty can never be high at same time
-sf_flg_03: assert property (
-	@(posedge i_wr_clk) disable iff (!i_rstn)
-		!(o_empty && o_full)
+a_sf_flg_03: assert property (
+	!(o_empty && o_full)
 );
 
 // a write while full changes no state
 // write is ignored
-sf_wr_01: assert property (
-	@(posedge i_wr_clk) disable iff (!i_rstn)
-		(i_wr_en && o_full && !i_rd_en) |=> $stable(count)
+a_sf_wr_01: assert property (
+	(i_wr_en && o_full && !i_rd_en) |=> $stable(count)
 );
 
 // a read while empty changes no state
 // read is ignored
-sf_rd_01: assert property (
-	@(posedge i_wr_clk) disable iff (!i_rstn)
-		(i_rd_en && o_empty && !i_wr_en) |=> ($stable(count) && $stable(o_rd_data))
+a_sf_rd_01: assert property (
+	(i_rd_en && o_empty && !i_wr_en) |=> ($stable(count) && $stable(o_rd_data))
 );
 
 // read comparson assetion
