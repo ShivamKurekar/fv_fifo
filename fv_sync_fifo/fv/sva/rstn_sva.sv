@@ -18,8 +18,10 @@ module sync_fifo_rstn_sva #(parameter DATA_WIDTH = 64,
     input [DATA_WIDTH-1: 0] o_rd_data,
     input o_empty,
     input [$clog2(DEPTH): 0] rd_data_count,
-    input count
+    input [$clog2(DEPTH): 0] count
 );
+
+default clocking cb @(posedge i_wr_clk); endclocking
 
 // when reset is asserted it should clear the registers
 sf_rst_01: assert property (
@@ -29,4 +31,4 @@ sf_rst_01: assert property (
 endmodule
 
 
-bind sync_fifo sync_fifo_rstn_sva #(.DATA_WIDTH(1), .DEPTH(4)) inst (.*);
+bind sync_fifo sync_fifo_rstn_sva #(.DATA_WIDTH(DATA_WIDTH), .DEPTH(DEPTH)) inst (.*);
