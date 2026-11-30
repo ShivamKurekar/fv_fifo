@@ -113,8 +113,12 @@ a_rd_hold: assert property (o_rd_data == exp_data);
 
 a_sf_ptr: assert property (((wr_ptr + DEPTH - rd_ptr) % DEPTH) == (count % DEPTH));
 
-a_wr_ptr_limit: assert property (wr_ptr <= DEPTH-1 && wr_ptr >= '0);
+a_wr_ptr_limit: assert property (wr_ptr <= DEPTH-1);
+a_rd_ptr_limit: assert property (rd_ptr <= DEPTH-1);
+
 a_wr_ptr_wrap: assert property ((i_wr_en && !o_full && wr_ptr == DEPTH-1) |=> (wr_ptr == 0));
+a_rd_ptr_wrap: assert property ((i_rd_en && !o_empty && rd_ptr == DEPTH-1) |=> (rd_ptr == 0));
+
 
 a_sf_cnt: assert property (wr_data_count == rd_data_count);
 endmodule
