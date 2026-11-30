@@ -21,7 +21,7 @@ rstn: fv/filelist/rstn_filelist.f
 sync: fv/filelist/sync_filelist.f
 	@mkdir -p $(RES_DIR)/$@
 	N=$(N) OUT_DIR=$(RES_DIR)/$@ \
-	$(JG) $(JG_FLAGS) -proj $(RES_DIR)/$@/jgproject $(TCL_DIR)/rr_arb.tcl \
+	$(JG) $(JG_FLAGS) -proj $(RES_DIR)/$@/jgproject $(TCL_DIR)/sync.tcl \
 	    2>&1 | tee $(RES_DIR)/$@/run.log
 
 clean:
