@@ -35,16 +35,10 @@ sf_cnt_02: assert property (
 );
 
 // count == DEPTH i.e. fifo o_full
-sf_flg_01: assert property (
-	@(posedge i_wr_clk) disable iff (!i_rstn)
-		o_full |-> (count == DEPTH)
-);
+a_sf_flg_01: assert property (o_full  == (count == DEPTH));
 
 // count == 0 i.e fifo empty
-sf_flg_02: assert property (
-	@(posedge i_wr_clk) disable iff (!i_rstn)
-		o_empty |-> (count == '0)
-);
+a_sf_flg_02: assert property (o_empty == (count == 0));
 
 // full and empty can never be high at same time
 sf_flg_03: assert property (
