@@ -44,16 +44,24 @@ a_sf_flg_03: assert property (
 	!(o_empty && o_full)
 );
 
-// a write while full changes no state
-// write is ignored
+// SF-WR-01: a write while full never moves the write pointer
 a_sf_wr_01: assert property (
-	(i_wr_en && o_full && !i_rd_en) |=> $stable(count)
+  (i_wr_en && o_full) |=> $stable(wr_ptr)
+);
+
+// SF-WR-01: with no read, nothing else moves either
+a_sf_wr_02: assert property (
+  (i_wr_en && o_full && !i_rd_en) |=> ($stable(count) && $stable(rd_ptr))
 );
 
 // a read while empty changes no state
 // read is ignored
 a_sf_rd_01: assert property (
-	(i_rd_en && o_empty && !i_wr_en) |=> ($stable(count) && $stable(o_rd_data))
+	(i_rd_en && o_empty) |=> ($stable(rd_ptr) && $stable(o_rd_data))
+);
+
+a_sf_rd_02: assert property (
+  (i_rd_en && o_empty && !i_wr_en) |=> ($stable(count) && $stable(wr_ptr))
 );
 
 // read comparson assetion
