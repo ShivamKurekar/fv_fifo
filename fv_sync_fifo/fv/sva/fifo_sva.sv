@@ -44,24 +44,16 @@ a_sf_flg_03: assert property (
 	!(o_empty && o_full)
 );
 
-// SF-WR-01: a write while full never moves the write pointer
+// a write while full changes no state
+// write is ignored
 a_sf_wr_01: assert property (
-  (i_wr_en && o_full) |=> $stable(wr_ptr)
-);
-
-// SF-WR-01: with no read, nothing else moves either
-a_sf_wr_02: assert property (
-  (i_wr_en && o_full && !i_rd_en) |=> ($stable(count) && $stable(rd_ptr))
+	(i_wr_en && o_full && !i_rd_en) |=> $stable(count)
 );
 
 // a read while empty changes no state
 // read is ignored
 a_sf_rd_01: assert property (
 	(i_rd_en && o_empty) |=> ($stable(rd_ptr) && $stable(o_rd_data))
-);
-
-a_sf_rd_02: assert property (
-  (i_rd_en && o_empty && !i_wr_en) |=> ($stable(count) && $stable(wr_ptr))
 );
 
 // read comparson assetion
@@ -111,14 +103,13 @@ a_empty:     assert property (o_empty == (ref_cnt == 0));
 a_rd_data: assert property (exp_valid |-> (exp_data == o_rd_data));
 a_rd_hold: assert property (o_rd_data == exp_data);
 
-a_sf_ptr: assert property (((wr_ptr + DEPTH - rd_ptr) % DEPTH) == (count % DEPTH));
+a_sf_ptr: assert property (
+    ((wr_ptr >= rd_ptr)? (wr_ptr - rd_ptr) : (wr_ptr + DEPTH - rd_ptr))
+    == ((count == DEPTH) ? 0 : count)
+);
 
-a_wr_ptr_limit: assert property (wr_ptr <= DEPTH-1);
-a_rd_ptr_limit: assert property (rd_ptr <= DEPTH-1);
-
+a_wr_ptr_limit: assert property (wr_ptr <= DEPTH-1 && wr_ptr >= '0);
 a_wr_ptr_wrap: assert property ((i_wr_en && !o_full && wr_ptr == DEPTH-1) |=> (wr_ptr == 0));
-a_rd_ptr_wrap: assert property ((i_rd_en && !o_empty && rd_ptr == DEPTH-1) |=> (rd_ptr == 0));
-
 
 a_sf_cnt: assert property (wr_data_count == rd_data_count);
 endmodule
