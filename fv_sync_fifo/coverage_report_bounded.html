@@ -1,0 +1,63 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<table>
+</table>
+<head>
+  <title>JG Coverage Report</title>
+  <!-- Main coverage report functionality -->
+  <script src="html_database/coverage_bound_report.js"></script>
+  <link rel="stylesheet" href="html_database/coverage_bound_report.css">
+</head>
+<h2 style="color: #000000; background-color: #FFFFFF; margin: 5px; text-align: center;adding-bottom: 8px;margin: 0 0 10px;border-bottom: 3px solid #e31837;padding-bottom: 15px;" ><img src=html_files/cadenceLogo.png align=left width="76" height="20"/> Jasper&reg; Coverage App - Bounded Coverage Report</h2>
+<br>
+<table>
+  <tr><td><FONT style="COLOR: blue">User</FONT> </td><td> &nbsp;&nbsp;dev_sk</td></tr>
+  <tr><td><FONT style="COLOR: blue">Host</FONT> </td><td> &nbsp;&nbsp;test_env</td></tr>
+  <tr><td><FONT style="COLOR: blue">Report date</FONT> </td><td> &nbsp;&nbsp;Thursday, 3 December, 2026 6:38:25 PM IST IST</td></tr>
+  <tr><td><FONT style="COLOR: blue">Report options</FONT> </td><td> &nbsp;&nbsp;-report -exclude { unreachable waived } -task &lt;embedded&gt; -report_file coverage_report.html -html -no_return</td></tr>
+  <tr><td><FONT style="COLOR: blue">Tasks</FONT> </td><td> &nbsp;&nbsp;&lt;embedded&gt;</td></tr>
+</table>
+<br>
+
+<!-- Loading progress indicator -->
+<div id="loading-progress" style="display: none; background-color: #e3f2fd; padding: 10px; margin: 10px 0; border-radius: 4px; text-align: center; color: #1976d2;">
+    Loading assertions...
+</div>
+
+<body onload="populateBoundedTable()">
+  <table id="table1" class="treetable">
+    <colgroup>
+      <col width="570" />
+      <col width="190" />
+      <col width="190" />
+      <col width="190" />
+      <col width="190" />
+      <col width="190" />
+      <col width="190" />
+      <col width="190" />
+      <col width="100" />
+      <col width="0*" />
+    </colgroup>
+<tr>
+    <th style="word-wrap: normal;">Assert  Name </th>
+    <th style="word-wrap: normal;">Bounded Coverage(%)</th>
+    <th style="word-wrap: normal;">Assert Bound</th>
+    <th style="word-wrap: normal;">In COI</th>
+    <th style="word-wrap: normal;">Covered CIs Beyond Bound</th>
+    <th style="word-wrap: normal;">Covered CIs Max Bound</th>
+    <th style="word-wrap: normal;">Undetermined CIs</th>
+    <th style="word-wrap: normal;">Undetermined CIs Max Bound</th>
+</tr>
+</table>
+<table>
+  <tr><td><FONT style="COLOR: blue">Assert Bound</FONT> </td><td> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Cycle count of the bounded proof</td></tr></br>
+  <tr><td><FONT style="COLOR: blue">In COI</FONT> </td><td> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Total cover items in the COI of the assertion</td></tr></br>
+  <tr><td><FONT style="COLOR: blue">Covered CIs Beyond Bound</FONT> </td><td> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Unconfirmed covers in the COI, that is, covers reached beyond the proof bound</td></tr></br>
+  <tr><td><FONT style="COLOR: blue">Covered CIs Max Bound</FONT> </td><td> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Highest bound of the unconfirmed covers</td></tr></br>
+  <tr><td><FONT style="COLOR: blue">Undetermined CIs</FONT> </td><td> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Undetermined covers, that is, covers in the COI of the assertion regardless of bound</td></tr></br>
+  <tr><td><FONT style="COLOR: blue">Undetermined CIs Max Bound</FONT> </td><td> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Highest bound of the undetermined covers</td></tr></br>
+</table>
+</table>
+<br><br>
+</body>
+</html>

@@ -1,0 +1,154 @@
+table {
+  table-layout: fixed;
+  width: 1540px;
+  word-wrap: break-word;
+}
+
+.treetable {
+  /* Empty rule - consider removing if not needed */
+}
+
+.treetable th {
+  background: #A2A9A2;
+  margin: 1px;
+  padding: 1 5px;
+  font-weight: bold;
+  font-size: 100%;
+}
+
+.treetable td {
+  background: #EBE0CA;
+  margin: 1px;
+  padding: 0 5px;
+}
+
+.treetable td.in {
+  background: LimeGreen;
+}
+
+.treetable td.out {
+  background: tomato;
+}
+
+.treetable td.undet {
+  background: Gold;
+}
+
+.treetable td.exclude {
+  background: DarkGrey;
+}
+
+.treetable td.coipcex {
+  background: LightGrey;
+}
+
+.treetable td.unproc {
+  background: transparent;
+}
+
+.treetable td.nmgreen {
+  background: LimeGreen;
+}
+
+.treetable td.nmyellow {
+  background: Gold;
+}
+
+.treetable td.nmred {
+  background: tomato;
+}
+
+.treetable td.nmblack {
+  background: black;
+}
+
+.treetable td.nmwhite {
+  background: DarkGrey;
+}
+
+.treetable td.nmgrey {
+  background: LightGrey;
+}
+
+.treetable td.exgreen {
+  background: LimeGreen;
+}
+
+.treetable td.exyellow {
+  background: Gold;
+}
+
+.treetable td.exred {
+  background: tomato;
+}
+
+.treetable td.exblack {
+  background: black;
+}
+
+.treetable td.exgrey {
+  background: LightGrey;
+}
+
+.treetable td.extrue {
+  background: black;
+}
+
+.treetable td.exfalse {
+  background: LightGrey;
+}
+
+a {
+  text-decoration: none;
+  color: #82218B;
+}
+
+a:hover {
+  color: blue;
+  background-color: transparent;
+  text-decoration: underline;
+}
+
+body {
+  font-size: 16px;
+}
+
+.btn {
+  text-decoration: none;
+  color: #FFFFFF;
+  width: 150px;
+  text-align: center;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn.activeclass {
+  background: transparent;
+  width: 150px;
+  text-align: center;
+  text-decoration: underline;
+  background-position: 0 -40px;
+}
+
+.btnbig {
+  text-decoration: none;
+  color: #FFFFFF;
+  width: 230px;
+  text-align: center;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btnbig.activeclass {
+  background: transparent;
+  width: 230px;
+  text-align: center;
+  text-decoration: underline;
+  background-position: 0 -40px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

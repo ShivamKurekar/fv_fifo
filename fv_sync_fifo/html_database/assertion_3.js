@@ -1,0 +1,3 @@
+var coverageReportData =
+{"app_schema_version":"1.0.0","assert_summary":[{"assertions":[{"cis_covered_beyond_bound":0,"cis_excluded":0,"cis_in_bound":0,"cis_in_coi":0,"cis_undetermined":0,"cis_unprocessed":0,"covered_ci_max_bound_name":"","covered_cis_max_bound":0,"detailed":{"cis_covered_beyond_bound":[],"cis_excluded":[],"cis_in_bound":[],"cis_undetermined":[],"cis_unprocessed":[]},"fpv_bound":"Infinite","fpv_engine":"PRE","name":"sync_fifo.inst.a_sf_flg_01","status":"Proven","target_id":3,"time":0,"traces":0,"undetermined_ci_max_bound_name":"","undetermined_cis_max_bound":0}],"instance_name":"inst","task":"<embedded>"}],"task":[]}
+;

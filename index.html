@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JG Coverage Reports</title>
+  <style>
+    :root { --bg:#f5f6f8; --card:#fff; --ink:#1d2330; --muted:#5b6474; --accent:#e31837; --line:#e3e6ec; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+    header { background:var(--card); border-bottom:3px solid var(--accent); padding:28px 24px; }
+    header h1 { margin:0 0 6px; font-size:1.6rem; }
+    header p { margin:0; color:var(--muted); }
+    main { max-width:960px; margin:32px auto; padding:0 20px; }
+    .grid { display:grid; gap:20px; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px; box-shadow:0 1px 2px rgba(0,0,0,.04); }
+    .card h2 { margin:0 0 4px; font-size:1.15rem; }
+    .card .meta { color:var(--muted); font-size:.88rem; margin-bottom:14px; }
+    .card ul { list-style:none; padding:0; margin:0; }
+    .card li { border-top:1px solid var(--line); }
+    .card li a { display:block; padding:10px 2px; color:var(--ink); text-decoration:none; }
+    .card li a:hover { color:var(--accent); }
+    .card li a span { display:block; font-size:.82rem; color:var(--muted); }
+    .primary { font-weight:600; }
+    footer { text-align:center; color:var(--muted); font-size:.85rem; padding:24px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>JG Coverage Reports</h1>
+    <p>Jasper Gold formal coverage results, per design.</p>
+  </header>
+
+  <main>
+    <div class="grid">
+
+      <section class="card">
+        <h2>fv_sync_fifo</h2>
+        <div class="meta">Synchronous FIFO · DATA_WIDTH=4, DEPTH=16</div>
+        <ul>
+          <li><a class="primary" href="fv_sync_fifo/coverage_report.html">Coverage summary<span>Full report with per-module results</span></a></li>
+          <li><a href="fv_sync_fifo/coverage_report_bounded.html">Bounded coverage<span>Results limited to bounded proofs</span></a></li>
+          <li><a href="fv_sync_fifo/html_files/coverage_report_detailed.html">Detailed cover items<span>Per-item status, source links</span></a></li>
+          <li><a href="fv_sync_fifo/html_files/coverage_bound_report_detailed.html">Bounded cover items<span>Detailed view for bounded results</span></a></li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>fv_astync_fifo</h2>
+        <div class="meta">Asynchronous FIFO</div>
+        <ul>
+          <li><a class="primary" href="fv_astync_fifo/coverage_report.html">Coverage summary<span>Full report with per-module results</span></a></li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>Generated from JG output · Pages-ready, all links relative</footer>
+</body>
+</html>

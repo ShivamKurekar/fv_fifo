@@ -1,0 +1,53 @@
+.treetable {
+    /* Empty rule - consider removing if not needed */
+}
+
+.treetable th {
+    background: #A2A9A2;
+    margin: 1px;
+    padding: 1px 5px;
+    font-weight: bold;
+    font-size: 100%;
+}
+
+.treetable td {
+    background: #C9D0C9;
+    margin: 1px;
+    padding: 0 5px;
+}
+
+.treetable td.number {
+    text-align: right;
+}
+
+.treetable td.cover {
+    background: #EBE0CA;
+}
+
+.treetable td.in {
+    background: #84E98F;
+}
+
+.treetable td.out {
+    background: #E78177;
+}
+
+a {
+    text-decoration: none;
+    color: #82218B;
+}
+
+a:hover {
+    color: blue;
+    background-color: transparent;
+    text-decoration: underline;
+}
+
+.button {
+    border: none;
+    margin: 0 4px 0 0;
+}
+
+body {
+    font-size: 17px;
+}
