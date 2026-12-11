@@ -1,0 +1,89 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <title>JG Cover Items Details</title>
+  <script src="../html_database/detailed_cover_items.js"></script>
+  <link rel="stylesheet" type="text/css" href="../html_database/coverage_bound_report_detailed.css">
+  <script src="../html_database/coverage_bound_report_detailed.js"></script>
+</head>
+<h2 style="color: #000000; background-color: #FFFFFF; margin: 5px; text-align: center;adding-bottom: 8px;margin: 0 0 10px;border-bottom: 3px solid #e31837;padding-bottom: 15px;" ><img src=cadenceLogo.png align=left width="76" height="20"/> Jasper&reg; Coverage App - Bounded Coverage: Cover Items Detail</h2>
+<br>
+<p>
+    <tr><td><FONT style="COLOR: blue">User</FONT> </td><td> &nbsp;&nbsp;dev_sk</td></tr></br>
+    <tr><td><FONT style="COLOR: blue">Host</FONT> </td><td> &nbsp;&nbsp;test_env</td></tr></br>
+    <tr><td><FONT style="COLOR: blue">Report date</FONT> </td><td> &nbsp;&nbsp;Friday, 11 December, 2026 4:19:19 PM IST IST</td></tr></br>
+    <tr><td><FONT style="COLOR: blue">Report options</FONT> </td><td> &nbsp;&nbsp;-report -exclude { reset waived } -task &lt;embedded&gt; -report_file coverage_report.html -html -no_return</td></tr></br>
+    <tr><td><FONT style="COLOR: blue">Tasks</FONT> </td><td> &nbsp;&nbsp;&lt;embedded&gt;</td></tr></br>
+    <tr><td><FONT style="COLOR: blue">Assert Name</FONT> </td><td><FONT id="assertName"></FONT></td></tr>
+<br>
+<br>
+  <td><FONT style="COLOR: blue">Click to filter</FONT> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+    <button class="btnbig" id="greenonly" style="BACKGROUND-COLOR: LimeGreen;" <a href="#" title="Click to view In Bound Items" onclick="showNewMetricTableRowsByBoundedStatus(1, 'in');"> <FONT style="font-weight: bold">&nbsp;<bold>In Bound</bold>&nbsp;</FONT> </button>&nbsp;
+    <button class="btnbig" id="redonly" style="BACKGROUND-COLOR: Tomato;" <a href="#" title="Click to view Covered Beyond Bound Items" onclick="showNewMetricTableRowsByBoundedStatus(1, 'out');"> <FONT style="font-weight: bold">&nbsp;<bold>Covered Beyond Bound</bold>&nbsp;</FONT> </button>&nbsp;
+    <button class="btnbig" id="undetonly" style="BACKGROUND-COLOR: Gold;" <a href="#" title="Click to view Undetermined Cover Items" onclick="showNewMetricTableRowsByBoundedStatus(1, 'undet');"> <FONT style="font-weight: bold">&nbsp;<bold>Undetermined</bold>&nbsp;</FONT> </a></button>&nbsp;
+    <button class="btnbig" id="unproconly" style="BACKGROUND-COLOR: LightGrey;" <a href="#" title="Click to view Unprocessed Cover Items" onclick="showNewMetricTableRowsByBoundedStatus(1, 'unproc');"> <FONT style="font-weight: bold">&nbsp;<bold>Unprocessed</bold>&nbsp;</FONT> </a></button>&nbsp;
+    <button class="btnbig" id="exclonly" style="BACKGROUND-COLOR: DarkGrey;" <a href="#" title="Click to view excluded Cover Items" onclick="showNewMetricTableRowsByBoundedStatus(1, 'exclude');"> <FONT style="font-weight: bold">&nbsp;<bold>Excluded</bold>&nbsp;</FONT> </button>&nbsp;
+    <button class="btnbig" id="clear" style="BACKGROUND-COLOR: coral;" <a href="#" title="Click to clear filters" onclick="clearBoundedFilters();"> <FONT style="font-weight: bold">&nbsp;<bold>Clear Filter</bold>&nbsp;</FONT> </a></button>&nbsp;
+</p>
+<br>
+  <div id = "hidden" style="display: none;"><tr><td><FONT id = "hidef1"  style="COLOR: blue">*In Bound</FONT> <FONT id = "hidef2" > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Items covered within the proof bound</FONT></td></tr></div>
+  <div id = "hidden1"><tr><td><FONT style="COLOR: blue">*In Bound</FONT> <FONT> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Items covered within the proof bound</FONT></td></tr></div>
+  <div id = "hidden2"><tr><td><FONT style="COLOR: blue">*Covered Beyond Bound</FONT> <FONT> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Items not covered within the proof bound</FONT></td></tr></div>
+  <div id = "hidden3"><tr><td><FONT style="COLOR: blue">*Undetermined</FONT> <FONT> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Items not determined regardless of proof bound</FONT></td></tr></div>
+  <div id = "hidden4"><tr><td><FONT style="COLOR: blue">*Unprocessed</FONT> <FONT> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Items not processed regardless of proof bound</FONT></td></tr></div>
+  <div id = "hidden5"><tr><td><FONT style="COLOR: blue">*Excluded</FONT> <FONT> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Items excluded regardless of proof bound</FONT></td></tr></div>
+<body>
+  <table id="table1" class="treetable">
+    <colgroup>
+      <col width="0" />
+      <col width="110" />
+      <col width="370" />
+      <col width="190" />
+      <col width="500" />
+      <col width="110" />
+      <col width="460" />
+      <col width="140" />
+      <col width="100" />
+      <col width="130" />
+      <col width="100" />
+      <col width="100" />
+      <col width="100" />
+    </colgroup>
+<tr>
+    <th style="word-wrap: normal;"></th>
+    <th style="word-wrap: normal;">Bounded Coverage</th>
+    <th style="word-wrap: normal;">Description</th>
+    <th style="word-wrap: normal;">Source Location</th>
+    <th style="word-wrap: normal;">Expression</th>
+    <th style="word-wrap: normal;">Type</th>
+    <th style="word-wrap: normal;">File</th>
+    <th style="word-wrap: normal;">Instance</th>
+    <th style="word-wrap: normal;">Waived</th>
+    <th style="word-wrap: normal;">Module</th>
+    <th style="word-wrap: normal;">Caused By</th>
+    <th style="word-wrap: normal;">Bound</th>
+    <th style="word-wrap: normal;">Minimal Trace</th>
+</tr>
+</table>
+<table id="generic_table" style ="display: none;" class="treetable">
+    <colgroup>
+      <col width="0" />
+      <col width="110" />
+      <col width="370" />
+      <col width="190" />
+      <col width="500" />
+      <col width="110" />
+      <col width="460" />
+      <col width="140" />
+      <col width="100" />
+      <col width="130" />
+      <col width="100" />
+      <col width="100" />
+      <col width="100" />
+    </colgroup>
+<!-- Rows will be dynamically generated by populateTables() function -->
+</table>
+<br><br>
+<br><br>
+</body>
+</html>
