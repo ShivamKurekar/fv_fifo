@@ -107,4 +107,5 @@ module async_fifo #(
     else         {rq2_wgray, rq1_wgray} <= {rq1_wgray, wgray};
   end
 
+wire [ADDR_WIDTH :0] count = wbin - rbin;
 endmodule
